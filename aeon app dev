@@ -3,171 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#b5006b">
+<meta name="theme-color" content="#6f2c91">
 <title>AEON FixIt</title>
 <style>
-:root{--bg:#fdf3f8;--sf:#fff;--tx:#241a21;--mu:#6e6068;--ac:#b5006b;--ac2:#fbe3ef;--ln:#efd6e4;--ok:#1d7a4d;--wn:#9a5b00;--er:#b3261e;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171216;--sf:#221b21;--tx:#f3eaf0;--mu:#b3a3ac;--ac:#ff6db3;--ac2:#3a1b2c;--ln:#3a2f38;--ok:#5fd39b;--wn:#f0b252;--er:#ff8a80;--on:#2b0a1c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171216;--sf:#221b21;--tx:#f3eaf0;--mu:#b3a3ac;--ac:#ff6db3;--ac2:#3a1b2c;--ln:#3a2f38;--ok:#5fd39b;--wn:#f0b252;--er:#ff8a80;--on:#2b0a1c;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0}html{-webkit-text-size-adjust:100%}
-body{background:radial-gradient(circle at 100% 0,rgba(181,0,107,.12),transparent 42%),radial-gradient(circle at 0 100%,rgba(181,0,107,.09),transparent 46%),var(--bg);background-attachment:fixed;color:var(--tx);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
-header{background:linear-gradient(120deg,#8a0052,#c4007a 65%,#e2479f);color:#fff;padding:16px max(20px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(138,0,82,.25)}
-header h1{font-size:1.3rem;line-height:1.15;margin:0;flex:1;font-weight:700}header h1 small{display:block;font-size:.72rem;font-weight:500;opacity:.92;letter-spacing:.6px;text-transform:uppercase}
-header span{font-size:.9rem}header button{background:#fff;color:#8a0052;border-color:#fff}
-main{max-width:1140px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right,0px)) 20px max(20px,env(safe-area-inset-left,0px))}
-h2{font-size:1.25rem;margin:0 0 12px}
-.card{background:var(--sf);border:1px solid var(--ln);border-top:3px solid var(--ac);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 12px rgba(181,0,107,.08)}
-label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 4px}
+:root{--bg:#f8f4fb;--sf:#fff;--tx:#21172a;--mu:#665a72;--ac:#6f2c91;--ac2:#efe3f6;--ln:#e5daee;--ok:#1d7a4d;--wn:#a45f00;--er:#b3261e;--on:#fff;--cF:#e6b0e4;--cS:#b9c6f3;--cV:#a6dcc8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150f1a;--sf:#1f1726;--tx:#f1eaf6;--mu:#b4a6c0;--ac:#c996f2;--ac2:#2f1d3d;--ln:#352a40;--ok:#5fd39b;--wn:#f0b252;--er:#ff8a80;--on:#1d0b2b;--cF:#85509a;--cS:#5a5fa3;--cV:#3f8a6d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150f1a;--sf:#1f1726;--tx:#f1eaf6;--mu:#b4a6c0;--ac:#c996f2;--ac2:#2f1d3d;--ln:#352a40;--ok:#5fd39b;--wn:#f0b252;--er:#ff8a80;--on:#1d0b2b;--cF:#85509a;--cS:#5a5fa3;--cV:#3f8a6d;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-text-size-adjust:100%}
 input,select,textarea,button{font:inherit;color:inherit}
 input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);min-height:44px}
-input[type=checkbox]{width:auto;min-height:0}
-:is(input,select,textarea,button):focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+:is(input,select,textarea,button,.cell):focus-visible{outline:3px solid var(--ac);outline-offset:1px}
 button{cursor:pointer;border:1px solid var(--ac);background:var(--ac);color:var(--on);padding:8px 16px;border-radius:99px;font-weight:600;min-height:44px;touch-action:manipulation}
-button:disabled{opacity:.5;cursor:default}button.ghost{background:transparent;color:var(--ac)}
-button.link{border:0;background:none;color:var(--ac);padding:0;min-height:32px;text-decoration:underline;font-weight:500}
-.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 170px}
+button.ghost{background:transparent;color:var(--ac)}
+label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 4px}
+#shell{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+#shell.nolog{grid-template-columns:1fr}#shell.nolog aside{display:none}
+aside{background:var(--sf);border-right:1px solid var(--ln);padding:18px 12px;position:sticky;top:0;align-self:start;height:100vh;display:flex;flex-direction:column;gap:14px}
+.brand{font-weight:800;font-size:1.3rem;color:var(--ac);padding:0 8px;line-height:1.1}.brand small{display:block;font-size:.75rem;font-weight:500;color:var(--mu)}
+nav{display:flex;flex-direction:column;gap:4px}
+nav button{display:flex;align-items:center;gap:12px;justify-content:flex-start;background:transparent;color:var(--tx);border:0;border-radius:12px;padding:10px 12px;text-align:left}
+nav button.on{background:var(--ac2);color:var(--ac)}nav button span{font-size:1.2rem}
+header{position:sticky;top:0;z-index:10;background:var(--sf);border-bottom:1px solid var(--ln);padding:10px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.2rem;flex:1}#who{color:var(--mu);font-size:.9rem}
+.lg{display:flex;border:1px solid var(--ln);border-radius:99px;overflow:hidden}
+.lg button{border:0;border-radius:0;background:transparent;color:var(--mu);padding:4px 14px;min-height:36px}.lg button.on{background:var(--ac);color:var(--on)}
+main{max-width:1100px;margin:0 auto;padding:20px 24px}
+h2{font-size:1.2rem;margin:0 0 10px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 180px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--ac);border-radius:14px;padding:10px 14px;box-shadow:0 2px 8px rgba(181,0,107,.07)}
-.stat b{font-size:1.7rem;display:block;line-height:1.1}.stat small{color:var(--mu)}
+.stat{background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--ac);border-radius:10px;padding:10px 14px}.stat b{font-size:1.7rem;display:block;line-height:1.1}.stat small{color:var(--mu)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:14px;padding:16px;text-align:left;display:block;width:100%;min-height:110px}
+.tile span{font-size:1.8rem;display:block}.tile b{display:block;margin-top:4px}.tile small{color:var(--mu);font-weight:400}
 .tk{border-top:1px solid var(--ln);padding:12px 0}.tk:first-child{border-top:0}.tk h3{margin:0;font-size:1rem}.meta{color:var(--mu);font-size:.85rem}
 .pill{display:inline-block;font-size:.78rem;font-weight:600;border-radius:99px;padding:2px 10px;border:1px solid currentColor;margin-right:6px}
 .Open,.Urgent{color:var(--er)}.In-progress,.High{color:var(--wn)}.Resolved{color:var(--ok)}.Normal,.Low{color:var(--mu)}
 .log{font-size:.82rem;color:var(--mu);margin:6px 0 0;padding-left:16px}.err{color:var(--er);font-size:.9rem;min-height:1.2em}
 .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs button:not(.on){background:transparent;color:var(--ac)}
 .empty{color:var(--mu);padding:12px 0}
-nav{display:flex;gap:8px;padding:10px max(20px,env(safe-area-inset-left,0px));background:var(--sf);border-bottom:1px solid var(--ln);overflow-x:auto}nav:empty{display:none}
-nav button{background:transparent;color:var(--ac);white-space:nowrap}nav button.on{background:var(--ac);color:var(--on)}nav button span{margin-right:6px}
-.bar{height:10px;background:var(--ln);border-radius:5px;margin:6px 0}.bar i{display:block;height:10px;border-radius:5px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:50;max-width:90vw;font-size:.92rem;box-shadow:0 4px 16px rgba(0,0,0,.25)}
-#toast.e{background:var(--er);color:#fff}
-@media (min-width:900px){.tkgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tkgrid .tk,.tkgrid .tk:first-child{border:1px solid var(--ln);border-radius:12px;padding:12px 14px}.tkgrid .empty{grid-column:1/-1}.stats{grid-template-columns:repeat(4,1fr)}button:not(:disabled):hover{filter:brightness(1.08)}}
-@media (max-width:700px){main{padding-top:14px;padding-bottom:96px}.stats{grid-template-columns:1fr 1fr}.row>*{flex:1 1 100%}.card{padding:12px}
- nav{position:fixed;left:0;right:0;bottom:0;z-index:20;justify-content:space-around;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln);border-bottom:0;box-shadow:0 -4px 16px rgba(0,0,0,.1)}
- nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.72rem;padding:6px 2px;border:0;border-radius:12px;min-height:54px}nav button span{font-size:1.3rem;margin:0}}
+#mw{overflow-x:auto;margin:12px 0}#mw svg{display:block;width:100%;min-width:640px;height:auto}
+.cell{stroke:var(--sf);stroke-width:1;cursor:pointer}.kF{fill:var(--cF)}.kS{fill:var(--cS)}.kV{fill:var(--cV)}
+.cell.dim{opacity:.22}.cell.hit{stroke:var(--tx);stroke-width:2}.cell.sel{stroke:var(--ac);stroke-width:4}
+.atr{fill:var(--ac2);stroke:var(--ln)}.mt{fill:var(--tx);font:600 14px "Segoe UI",system-ui,sans-serif;text-anchor:middle}.mi{font-size:22px;text-anchor:middle}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--mu)}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (min-width:900px){.tkgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tkgrid .tk,.tkgrid .tk:first-child{border:1px solid var(--ln);border-radius:10px;padding:12px 14px}.tkgrid .empty{grid-column:1/-1}}
+@media (max-width:800px){#shell{grid-template-columns:1fr}
+ aside{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:20;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--ln)}
+ .brand{display:none}nav{flex-direction:row;flex:1;gap:0}nav button{flex:1;flex-direction:column;gap:0;font-size:.68rem;padding:4px 2px;justify-content:center;text-align:center;min-height:54px}
+ main{padding:14px 12px 100px}header{padding:8px 12px}.stats{grid-template-columns:1fr 1fr}.row>*{flex:1 1 100%}}
 #botb{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:56px;height:56px;padding:0;border-radius:50%;font-size:1.5rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #botp{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;width:min(360px,calc(100vw - 32px));height:min(480px,calc(100vh - 170px));display:none;flex-direction:column;background:var(--sf);border:1px solid var(--ln);border-top:3px solid var(--ac);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.25);overflow:hidden}
 #botp.open{display:flex}#botm{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .bm{max-width:88%;padding:8px 12px;border-radius:14px;white-space:pre-wrap;font-size:.92rem}.bm.b{background:var(--ac2);align-self:flex-start}.bm.u{background:var(--ac);color:var(--on);align-self:flex-end}
 #botc{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}#botc button{font-size:.8rem;padding:4px 10px;min-height:32px}
 #botf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--ln)}#botf input{flex:1}
-@media (max-width:700px){#botb{bottom:calc(78px + env(safe-area-inset-bottom,0px))}#botp{bottom:calc(144px + env(safe-area-inset-bottom,0px));height:min(480px,calc(100vh - 240px))}}
+@media (max-width:800px){#botb{bottom:calc(84px + env(safe-area-inset-bottom,0px))}#botp{bottom:calc(150px + env(safe-area-inset-bottom,0px));height:min(480px,calc(100vh - 250px))}}
+<style>
+#iso{overflow-x:auto;margin:14px 0;border:1px solid var(--ln);border-radius:14px;background:#fbfafc}#iso svg{display:block;width:100%;min-width:640px;height:auto}
+.fl[data-fl]{cursor:pointer}.fl .ex{fill:var(--ln)}.fl .out{fill:none;stroke:var(--sf);stroke-width:1.5}.fl.on .out{stroke:var(--ac);stroke-width:3.5}.fl:not(.on) .zA,.fl:not(.on) .zC,.fl:not(.on) .zM{opacity:.8}
+.zA{fill:var(--cV)}.zC{fill:var(--cF)}.zM{fill:var(--cS)}.bd{fill:var(--ac)}.bt{fill:var(--on);font:700 15px "Segoe UI",system-ui,sans-serif;text-anchor:middle}.cl{fill:none;stroke:var(--mu);stroke-width:1}.ct{fill:var(--tx);font:600 13px "Segoe UI",system-ui,sans-serif}
+<style>
+#shell,#shell.nolog{display:block}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px max(20px,3vw);min-height:64px;background:var(--sf);backdrop-filter:none;border-bottom:1px solid var(--ln)}
+header h1,#ttl{display:none}
+.brand{font-weight:800;font-size:1.2rem;color:var(--tx);padding:0;margin:0;white-space:nowrap;letter-spacing:-.01em}.brand::before{display:none}.brand b{color:var(--ac)}.brand small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:0}
+header nav{display:flex;flex-direction:row;gap:2px;flex:1;justify-content:center;overflow-x:auto}
+header nav button{display:block;flex:none;min-height:40px;padding:8px 14px;border-radius:99px;font-weight:600;color:var(--mu);background:transparent;box-shadow:none}
+header nav button span{display:none}header nav button:hover{color:var(--ac);background:var(--ac2)}header nav button.on{background:var(--ac2);color:var(--ac);box-shadow:none}
+.lg{display:flex;align-items:center;gap:2px;padding:3px 3px 3px 10px;background:var(--bg);border:1px solid var(--ln);border-radius:99px}.lg button{min-height:32px;padding:3px 11px;border-radius:99px}
+#hl,#hsu{padding:8px 18px}#hl{background:transparent;border-color:transparent;color:#fff}#hsu{background:#fff;color:#4a1a66;border-color:#fff}
+#shell.nolog header{position:absolute;left:0;right:0;top:0;background:transparent;border:0;color:#fff}
+#shell.nolog .brand,#shell.nolog .brand small{color:#fff}#shell.nolog .brand b{color:#e5bff2}
+#shell.nolog .lg{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}#shell.nolog .lg button{color:#fff}#shell.nolog .lg button.on{background:#fff;color:#4a1a66}
+#shell.nolog #who{display:none}#shell.nolog main{max-width:none;padding:0 0 30px}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 80% 20%,rgba(229,191,242,.35),transparent 40%),linear-gradient(120deg,#33104d 0%,#6f2c91 58%,#a64bc0 100%);min-height:570px;padding:130px 7vw 90px;display:flex;align-items:center}
+.hero .hs{position:absolute;right:0;bottom:0;width:min(62vw,680px);height:auto}.hin{position:relative;max-width:560px}
+.hero h1{display:block;font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.02em;margin:16px 0 12px}.hero h2{color:#fff}.hero p{font-size:1.1rem;opacity:.92;margin:0}
+.pill2{display:inline-block;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:5px 14px;font-size:.85rem;background:rgba(255,255,255,.12)}
+.hb{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.hero button{background:#fff;color:#4a1a66;border-color:#fff;padding:12px 26px}.hero button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.hero.mini{min-height:0;padding:28px;border-radius:20px;margin-bottom:16px;display:block}.hero.mini h2{font-size:1.6rem;margin:12px 0 4px}
+#lc{margin:-44px auto 0;position:relative;z-index:2}
+@media (max-width:860px){header{flex-wrap:wrap}header nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;flex:none;background:var(--sf);border-top:1px solid var(--ln);justify-content:space-around;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px rgba(54,35,66,.08)}
+ header nav button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:.68rem;padding:4px 2px;min-height:54px;border-radius:10px}header nav button span{display:block;font-size:1.3rem}
+ #who{display:none}.brand small{display:none}header .lg{margin-left:auto}main{padding:16px 12px 100px}#shell.nolog main{padding:0 0 30px}.hero{padding:110px 20px 80px;min-height:520px}}
 </style>
 </head>
 <body>
-<header><h1>AEON FixIt<small>Mall BSD City · Operations</small></h1><span id="who"></span><button id="rf" aria-label="Refresh" title="Refresh" hidden>↻</button><button id="out" hidden>Sign out</button></header>
-<nav id="nav" aria-label="Sections"></nav>
-<main id="app"></main>
+<div id="shell" class="nolog">
+<div id="col"><header><div class="brand">AEON <b>FixIt</b><small id="sub"></small></div><nav id="nav" aria-label="Sections"></nav><span id="ttl" hidden></span><span id="who"></span><div class="lg" role="group" aria-label="Language"><span aria-hidden="true">🌐</span><button data-l="en">EN</button><button data-l="id">ID</button></div><button id="hl" hidden></button><button id="hsu" hidden></button><button id="out" class="ghost" hidden></button></header><main id="app"></main></div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script>
 const SUPABASE_URL="https://qxmzzrjjwpfxsjqepwav.supabase.co",SUPABASE_KEY="sb_publishable_TAtHPyAtTwHleVs-Qap49Q_0B_boarK";
-const $=i=>document.getElementById(i),app=$("app"),nav=$("nav");
+const I={en:{sub:"Mall BSD City · Operations",home:"Home",tix_m:"Tickets",tix_t:"My tickets",map:"Map",find:"Store finder",park:"Parking",lost:"Lost & found",out:"Sign out",hi:"Hello",hs:"What do you need today?",
+d_tix:"Report and track maintenance issues",d_map:"Floor plans of all four levels",d_find:"Search tenants by name or type",d_park:"See free spaces by zone",d_lost:"Report or look up lost items",
+total:"Total tickets",all_t:"All tickets",rep:"Report an issue",csv:"Export CSV",ttl:"Short title",cat:"Category",pri:"Priority",desc:"What is happening?",subt:"Submit ticket",verr:"Enter a title of at least 5 characters and a description of at least 10 characters.",status:"Status",search:"Search",ph_t:"Title, unit or category",all:"All",none:"No tickets match.",none2:"Use “Report an issue” to create one.",none3:"Adjust the filter.",assign:"Assign to",del:"Delete",delc:"Delete ticket #{n}? This cannot be undone.",
+s_Open:"Open","s_In progress":"In progress",s_Resolved:"Resolved",p_Low:"Low",p_Normal:"Normal",p_High:"High",p_Urgent:"Urgent",c_Electrical:"Electrical",c_Plumbing:"Plumbing","c_Air conditioning":"Air conditioning",c_Cleaning:"Cleaning",c_Signage:"Signage",c_Security:"Security",c_Other:"Other",
+tm_Unassigned:"Unassigned","tm_Electrical crew":"Electrical crew","tm_Plumbing crew":"Plumbing crew","tm_HVAC crew":"HVAC crew",tm_Housekeeping:"Housekeeping",tm_Security:"Security",
+fl_G:"Ground floor",fl_1F:"1st floor",fl_2F:"2nd floor",fl_3F:"3rd floor",ct_F:"Food & beverage",ct_S:"Shop",ct_V:"Service",
+find_n:"{n} tenants from the 2015 opening directory, so some may have changed. Unit codes are placeholders, not official numbers.",nm:"Name or category",floor:"Floor",allf:"All floors",unit:"Unit",nost:"No store matches. Try a shorter name or choose All floors.",onmap:"Show on map",
+park_n:"Capacities are approximate, from the 2015 opening release. The manager records vehicles in and out by hand.",free:"free of",full:"full",vin:"Vehicle in",vout:"Vehicle out",z_A:"Parking annex (roofed)",z_B:"Outdoor lot",z_D:"Disabled bays",z_W:"Women-driver bays",
+l_rep:"I want to report",k_Lost:"Something I lost",k_Found:"Something I found",item:"Item",where:"Where, and on which floor?",lsub:"Submit report",lerr:"Enter the item and where it was lost or found, at least 3 characters each.",lnote:"Found items should be handed to the Information Counter.",norep:"No reports yet.",ls_Searching:"Searching","ls_At Information Counter":"At Information Counter",ls_Returned:"Returned",
+map_n:"Schematic floor plans, not to scale. Tap a store to see its details.",iso_n:"Tap a floor in the stack to open its plan. The brand callouts come from the mall’s tenancy slide and may differ from the 2015 directory.",atrium:"Atrium",entr:"Main entrance",info:"Information Counter",esc:"Escalators",wc:"Restrooms",tap:"Tap a store on the map.",
+welcome:"Welcome to AEON Mall BSD City",signup:"Sign up",hloc:"BSD City · Tangerang, Banten",h_t:"Your guide to AEON Mall BSD City",h_s:"Find a store, check parking and report an issue in a few taps.",h_c1:"Explore the mall",h_c2:"Staff sign in",login_n:"Store staff and the facilities manager sign in with email and password. Visitors need no account.",email:"Email",pw:"Password (6+ characters)",signin:"Sign in",vis:"Continue as visitor",newacc:"New store account",newn:"Uses the email and password above.",ystore:"Your store",create:"Create store account",
+sfail:"Sign-in failed: ",noprof:"This account has no profile yet. Ask the facilities manager.",cfail:"Could not create the account: ",confirm:"Account created. Confirm it from the email we sent, then sign in.",oops:"Something went wrong: ",staff:"Store staff",fm:"Facilities Manager",
+b_intro:"Hi! I’m the AEON FixIt assistant. I can help you find a store, check parking, handle lost items, or report a problem.",b_ph:"Ask about stores, parking…",b_open:"Open chat assistant",send:"Send",c1:"Where is UNIQLO?",c2:"Is parking available?",c3:"I lost something",c4:"Where can I get coffee?",
+b_unit:"Unit codes are placeholders, so use the Store finder tab for the full list.",b_park:"Free parking spaces right now:",b_pn:"The mall office updates these counts by hand.",b_na:"Information is not available right now.",b_lm:"Possible matches:",b_lost:"To report something lost or found, open the Lost & found tab. Found items should be handed to the Information Counter.",
+b_tv:"Maintenance tickets are for store staff. If you see a problem in the mall, please tell the Information Counter.",b_tm:"There are {n} unresolved tickets. Open the Tickets tab to change a status or assign a crew.",b_tt:"To report a problem, open My tickets, then Report an issue. Your store has {n} unresolved ticket(s).",
+b_map:"Open the Map tab for floor plans. Tap a store to see its floor and unit.",b_food:"Food & beverage tenants by floor:",b_food2:"Tell me a cuisine or a name, or use the Store finder.",b_hrs:"I don’t have opening hours. Please check AEON Mall’s official website or ask at the Information Counter.",b_more:"…and {n} more in the Store finder.",b_close:"Closest matches:",b_hi:"Hello! Ask me about a store, parking, lost items or reporting a problem.",b_th:"You’re welcome!",b_sorry:"Sorry, I didn’t catch that. I can help with finding a store, parking, lost & found, and maintenance tickets."},
+id:{sub:"Mall BSD City · Operasional",home:"Beranda",tix_m:"Tiket",tix_t:"Tiket saya",map:"Denah",find:"Cari toko",park:"Parkir",lost:"Barang hilang",out:"Keluar",hi:"Halo",hs:"Apa yang Anda butuhkan hari ini?",
+d_tix:"Laporkan dan pantau kendala perawatan",d_map:"Denah keempat lantai",d_find:"Cari tenant berdasarkan nama atau jenis",d_park:"Lihat tempat kosong per zona",d_lost:"Laporkan atau cari barang hilang",
+total:"Total tiket",all_t:"Semua tiket",rep:"Laporkan masalah",csv:"Ekspor CSV",ttl:"Judul singkat",cat:"Kategori",pri:"Prioritas",desc:"Apa yang terjadi?",subt:"Kirim tiket",verr:"Isi judul minimal 5 karakter dan deskripsi minimal 10 karakter.",status:"Status",search:"Cari",ph_t:"Judul, unit, atau kategori",all:"Semua",none:"Tidak ada tiket yang cocok.",none2:"Pilih “Laporkan masalah” untuk membuat tiket.",none3:"Ubah filter.",assign:"Tugaskan ke",del:"Hapus",delc:"Hapus tiket #{n}? Tindakan ini tidak dapat dibatalkan.",
+s_Open:"Terbuka","s_In progress":"Diproses",s_Resolved:"Selesai",p_Low:"Rendah",p_Normal:"Normal",p_High:"Tinggi",p_Urgent:"Mendesak",c_Electrical:"Listrik",c_Plumbing:"Pipa air","c_Air conditioning":"AC",c_Cleaning:"Kebersihan",c_Signage:"Papan nama",c_Security:"Keamanan",c_Other:"Lainnya",
+tm_Unassigned:"Belum ditugaskan","tm_Electrical crew":"Tim listrik","tm_Plumbing crew":"Tim pipa","tm_HVAC crew":"Tim AC",tm_Housekeeping:"Kebersihan",tm_Security:"Keamanan",
+fl_G:"Lantai dasar",fl_1F:"Lantai 1",fl_2F:"Lantai 2",fl_3F:"Lantai 3",ct_F:"Makanan & minuman",ct_S:"Toko",ct_V:"Layanan",
+find_n:"{n} tenant dari direktori pembukaan 2015, jadi sebagian mungkin sudah berubah. Kode unit hanya contoh, bukan nomor resmi.",nm:"Nama atau kategori",floor:"Lantai",allf:"Semua lantai",unit:"Unit",nost:"Tidak ada toko yang cocok. Coba nama lebih pendek atau pilih Semua lantai.",onmap:"Lihat di denah",
+park_n:"Kapasitas bersifat perkiraan, dari rilis pembukaan 2015. Pengelola mencatat kendaraan masuk dan keluar secara manual.",free:"kosong dari",full:"terisi",vin:"Kendaraan masuk",vout:"Kendaraan keluar",z_A:"Gedung parkir (beratap)",z_B:"Parkir terbuka",z_D:"Area difabel",z_W:"Area pengemudi wanita",
+l_rep:"Saya ingin melaporkan",k_Lost:"Barang yang hilang",k_Found:"Barang yang saya temukan",item:"Barang",where:"Di mana, dan di lantai berapa?",lsub:"Kirim laporan",lerr:"Isi nama barang dan lokasinya, masing-masing minimal 3 karakter.",lnote:"Barang temuan sebaiknya diserahkan ke Meja Informasi.",norep:"Belum ada laporan.",ls_Searching:"Dicari","ls_At Information Counter":"Di Meja Informasi",ls_Returned:"Sudah dikembalikan",
+map_n:"Denah skematis, tidak sesuai skala. Ketuk toko untuk melihat detailnya.",iso_n:"Ketuk lantai pada tumpukan untuk membuka denahnya. Merek yang ditandai berasal dari slide tenant mal dan bisa berbeda dari direktori 2015.",atrium:"Atrium",entr:"Pintu masuk utama",info:"Meja Informasi",esc:"Eskalator",wc:"Toilet",tap:"Ketuk toko pada denah.",
+welcome:"Selamat datang di AEON Mall BSD City",signup:"Daftar",hloc:"BSD City · Tangerang, Banten",h_t:"Panduan Anda di AEON Mall BSD City",h_s:"Cari toko, cek parkir, dan laporkan masalah hanya dengan beberapa ketukan.",h_c1:"Jelajahi mal",h_c2:"Masuk staf",login_n:"Staf toko dan manajer fasilitas masuk dengan email dan kata sandi. Pengunjung tidak perlu akun.",email:"Email",pw:"Kata sandi (min. 6 karakter)",signin:"Masuk",vis:"Lanjut sebagai pengunjung",newacc:"Akun toko baru",newn:"Memakai email dan kata sandi di atas.",ystore:"Toko Anda",create:"Buat akun toko",
+sfail:"Gagal masuk: ",noprof:"Akun ini belum punya profil. Hubungi manajer fasilitas.",cfail:"Gagal membuat akun: ",confirm:"Akun dibuat. Konfirmasi lewat email yang kami kirim, lalu masuk.",oops:"Terjadi kesalahan: ",staff:"Staf toko",fm:"Manajer Fasilitas",
+b_intro:"Halo! Saya asisten AEON FixIt. Saya bisa membantu mencari toko, cek parkir, barang hilang, atau melaporkan masalah.",b_ph:"Tanya soal toko, parkir…",b_open:"Buka asisten chat",send:"Kirim",c1:"Di mana UNIQLO?",c2:"Apakah parkir tersedia?",c3:"Saya kehilangan barang",c4:"Di mana ada kopi?",
+b_unit:"Kode unit hanya contoh, jadi pakai tab Cari toko untuk daftar lengkap.",b_park:"Tempat parkir kosong saat ini:",b_pn:"Kantor mal memperbarui angka ini secara manual.",b_na:"Informasi belum tersedia.",b_lm:"Kemungkinan cocok:",b_lost:"Untuk melaporkan barang hilang atau ditemukan, buka tab Barang hilang. Barang temuan sebaiknya diserahkan ke Meja Informasi.",
+b_tv:"Tiket perawatan untuk staf toko. Jika Anda melihat masalah di mal, mohon sampaikan ke Meja Informasi.",b_tm:"Ada {n} tiket belum selesai. Buka tab Tiket untuk mengubah status atau menugaskan tim.",b_tt:"Untuk melaporkan masalah, buka Tiket saya, lalu Laporkan masalah. Toko Anda punya {n} tiket belum selesai.",
+b_map:"Buka tab Denah untuk melihat denah lantai. Ketuk toko untuk melihat lantai dan unitnya.",b_food:"Tenant makanan & minuman per lantai:",b_food2:"Sebutkan jenis masakan atau nama, atau pakai Cari toko.",b_hrs:"Saya tidak punya jam buka. Silakan cek situs resmi AEON Mall atau tanya di Meja Informasi.",b_more:"…dan {n} lagi di Cari toko.",b_close:"Paling cocok:",b_hi:"Halo! Tanyakan soal toko, parkir, barang hilang, atau cara melapor masalah.",b_th:"Sama-sama!",b_sorry:"Maaf, saya kurang paham. Saya bisa bantu mencari toko, parkir, barang hilang, dan tiket perawatan."}};
+let L="en";try{L=localStorage.getItem("aeon.lang")||(/^id/.test(navigator.language||"")?"id":"en")}catch(e){}
+const t=k=>I[L][k]||I.en[k]||k,tr=(p,v)=>t(p+v),$=i=>document.getElementById(i),app=$("app"),nav=$("nav");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const FL=[["G","Ground floor"],["1F","1st floor"],["2F","2nd floor"],["3F","3rd floor"]],CL={F:"Food & beverage",S:"Shop",V:"Service"};
+const FL=["G","1F","2F","3F"],CL={F:"F",S:"S",V:"V"};
 /* Tenant list: AEON Mall BSD City opening directory (AEON press release, April 2015). May be out of date. */
 const DIR={G:{F:"Auntie Anne's,Beard Papa,Bread Life,Caffe Bene,Chikugo Udon,Del'Immo,EDOSAWA,Famous Amos & DG Chocolate Gallery,Fuji Restaurant,Golden Century,Gyukaku,Hakata Ichibandori,HKC & Maison Tatsuya,Iceworld,Ichibankan,Java Jazz Coffee,Kaihomaru,Kin No Torikara,KKULDAK,Kushiya Monogatari,Liberica Coffee,Little Tokyo Bar,Little Tokyo Bakery,Mama Malaka,Manhattan Fish Market,Matsuyama,Mochi Sweets,Ocaraka,O-GI,Ootoya,Organic Luwak Coffee House,Pappa Jack,Piza Doki,Popolamama,Sagami Food,Sakura Juice Bar,Shihlin,Starbucks Coffee,Taste Better,Tokugawa,Tetsunabe Gyoza,Tokyo Walking,Uchino Shokudo,Yamakawaya,Yamatoya",S:"AEON BSD City Store,Beaute Recipe,Beauty Box,Billabong,C&F,Century,Daniel Wellington,Guardian,Infinite,Luminaire,Motobaiku,Nike,Optik Melawai,Optik Seis,Pesona Jewelry,Planet Sports,Point Break World,Quiksilver,United Bike,Watch Engine,Watch World,Yves Rocher",V:"Aeon Credit Service,BNI,CIMB Niaga,De Wasz,Fujifilm XPose Photo,Midas Xchange,Stop n Go"},"1F":{F:"Koi Cafe",S:"(X)SML,Baleno,Batik Keris,Camel Active,Charles & Keith,Clarks,Cleopatra,Donini,Everbest,Folli Follie,Giordano,Guess Accessories,H&M,Hush Puppies,Levi's,Metaphor,Pedro,Polo Ralph Lauren,Samuel & Kevin,The Watch Co.,UNIQLO,Universal Traveller,Watch World",V:"Ginza Nail"},"2F":{F:"Bakmi GM,Sate Khas Senayan",S:"Advance Inspiration,ANAP,Bata,Bateeq,Cindy,Clodi Addict,Coconut Island,Craftholic,Daiso Japan,Eprise,Gramedia,JYSK,Mannequin,Minimal,Multi Toys N Game,Opelon,Osella,Scoop,Snoopy Baby & Curly,Stroberi,Toys City,Travel Xperience,Urban & Co,Valino,Warna,World of Craft,Yawaragi,Yayang",V:"Global Art,Kimi Nail Spa,Kumon,Miniapolis,Nuansa Musik,Shichida,Shortcut Barbershop"},"3F":{F:"Solaria,Begor Pondok Suryo,Kenny Rogers Roasters,Hong Tang,I Love Taimei,Imperial Kitchen,Tawan,Yong Tau Fu,Steak 21,Sukiya,Jinpin The Artistic Tea,Ebisoba Ichigen,Hakata Men-oh,Nagi Ramen,Seirokuya Ramen,Ramen Kanbe,Kazan Ramen,Tabushi Ramen,Hop Hop",S:"Ace Hardware,Best Denki,Erafone,Samsung,Smile,GaleriGadget.com,Loly Poly,Telesindo Shop,Wellcomm,Play,Oke Shop,Ogawa,Cana,Studio Tas,iConnect",V:"Amazone,Cinema XXI,Apple Kids Club,JTB,HIS,Dwidaya Tour,Tokio Marine,Celebrity Fitness"}};
-const STORES=[];for(const f in DIR)for(const c in DIR[f])DIR[f][c].split(",").forEach(n=>STORES.push({id:f+"-"+String(STORES.filter(s=>s.fl===f).length+1).padStart(2,"0"),name:n,fl:f,cat:CL[c]}));
-const ZONES=[{k:"A",n:"Parking annex (roofed)",cap:1600},{k:"B",n:"Outdoor lot",cap:440},{k:"D",n:"Disabled bays",cap:24},{k:"W",n:"Women-driver bays",cap:60}];
-const CATS=["Electrical","Plumbing","Air conditioning","Cleaning","Signage","Security","Other"],PRI=["Low","Normal","High","Urgent"],STAT=["Open","In progress","Resolved"],TEAMS=["Unassigned","Electrical crew","Plumbing crew","HVAC crew","Housekeeping","Security"];
-let db=null,me=null,sec="",tab="list",fq2="",ff="All",filt={status:"All",pri:"All",q:""};
+const STORES=[];for(const f in DIR)for(const c in DIR[f])DIR[f][c].split(",").forEach(n=>STORES.push({id:f+"-"+String(STORES.filter(s=>s.fl===f).length+1).padStart(2,"0"),name:n,fl:f,k:c}));
+const sid=n=>STORES.find(s=>s.name===n);
+const ZONES=[{k:"A",cap:1600},{k:"B",cap:440},{k:"D",cap:24},{k:"W",cap:60}];
+const CATS=["Electrical","Plumbing","Air conditioning","Cleaning","Signage","Security","Other"],PRI=["Low","Normal","High","Urgent"],STAT=["Open","In progress","Resolved"],TEAMS=["Unassigned","Electrical crew","Plumbing crew","HVAC crew","Housekeeping","Security"],IC={home:"🏠",tix:"🎫",map:"🗺️",find:"🔎",park:"🅿️",lost:"🧳"};
+let db=null,me=null,sec="home",tab="list",filt={status:"All",q:""},fq2="",ff="All",mf="G",msel=null,mq="";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const fmt=d=>new Date(d).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"});
-let tt;function toast(m,bad){let t=$("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.className=bad?"e":"";t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)}
-const ok=r=>{if(r.error)throw r.error;return r};
-async function act(btn,fn){if(btn)btn.disabled=true;try{await fn()}catch(e){toast("Something went wrong: "+((e&&e.message)||e),1)}finally{if(btn)btn.disabled=false}}
+const fail=e=>alert(t("oops")+((e&&e.message)||e));
+const fmt=d=>new Date(d).toLocaleString(L==="id"?"id-ID":"en-GB",{dateStyle:"medium",timeStyle:"short"});
+const bye=async()=>{await sb.auth.signOut();me=null;login()};
 async function pull(){
- const [a,ev,z,l]=(await Promise.all([sb.from("tickets").select("*").order("id",{ascending:false}),sb.from("ticket_events").select("*").order("created_at"),sb.from("parking_zones").select("*"),sb.from("lost_items").select("*").order("created_at")])).map(ok);
+ const [a,ev,z,l]=await Promise.all([sb.from("tickets").select("*").order("id",{ascending:false}),sb.from("ticket_events").select("*").order("created_at"),sb.from("parking_zones").select("*"),sb.from("lost_items").select("*").order("created_at")]);
+ for(const r of [a,ev,z,l])if(r.error)throw r.error;
  db={tickets:a.data.map(r=>({id:r.id,uid:r.store_id,unit:r.store_id,cat:r.category,pri:r.priority,title:r.title,desc:r.description,status:r.status,team:r.assigned_team,log:ev.data.filter(e=>e.ticket_id===r.id).map(e=>e.note+" · "+fmt(e.created_at))})),
   park:Object.fromEntries(z.data.map(r=>[r.key,r.occupied])),lost:l.data.map(r=>({id:r.id,kind:r.kind,item:r.item,where:r.location,date:fmt(r.created_at),status:r.status}))}}
-const reload=async()=>{await pull();render()};
-async function enter(u){me=u;sec="";tab="list";app.innerHTML='<p class="empty">Loading…</p>';await reload()}
+async function enter(u){me=u;sec="home";try{await pull();render()}catch(e){fail(e)}}
 async function fromSession(){const {data:{session}}=await sb.auth.getSession();if(!session)return false;
  const {data:p,error}=await sb.from("profiles").select("*").eq("id",session.user.id).single();if(error||!p)return false;
  const s=STORES.find(x=>x.id===p.store_id),m=p.role==="manager";
- await enter({id:m?session.user.id:p.store_id,name:m?"Facilities Manager":(s?s.name+" ("+s.id+")":"Store staff"),role:p.role,unit:p.store_id||"Mall Office"});return true}
-async function init(){try{if(!(await fromSession()))login()}catch(e){login()}}
-const bye=async()=>{await sb.auth.signOut();me=null;db=null;login()};
-function login(){nav.innerHTML="";$("who").textContent="";$("out").hidden=$("rf").hidden=true;
- app.innerHTML=`<form class="card" id="lf" style="max-width:420px;margin:30px auto"><h2>Welcome to AEON Mall BSD City</h2>
- <p class="meta">Store staff and the facilities manager sign in with email and password. Visitors need no account.</p>
- <label for="em">Email</label><input id="em" type="email" autocomplete="username" required><label for="pw">Password (6+ characters)</label><input id="pw" type="password" autocomplete="current-password" minlength="6" required>
- <label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="sh"> Show password</label>
- <p class="err" id="e" role="alert"></p><button id="go">Sign in</button> <button type="button" id="gu" class="ghost">Continue as visitor</button>
- <p><button type="button" id="fp" class="link">Forgot password?</button></p>
- <h2 style="margin-top:22px">New store account</h2><p class="meta">Uses the email and password above.</p>
- <label for="st">Your store</label><select id="st">${FL.map(f=>`<optgroup label="${f[1]}">${STORES.filter(s=>s.fl===f[0]).map(s=>`<option value="${s.id}">${esc(s.name)} (${s.id})</option>`).join("")}</optgroup>`).join("")}</select>
- <p><button type="button" id="su" class="ghost">Create store account</button></p></form>`;
- const msg=t=>{$("e").textContent=t},cred=()=>({email:$("em").value.trim(),password:$("pw").value});
- $("sh").onchange=e=>{$("pw").type=e.target.checked?"text":"password"};
- $("lf").onsubmit=e=>{e.preventDefault();msg("");act($("go"),async()=>{const {error}=await sb.auth.signInWithPassword(cred());if(error)return msg("Sign-in failed: "+error.message);if(!(await fromSession()))msg("This account has no profile yet. Ask the facilities manager.")})};
- $("su").onclick=()=>{if(!$("lf").reportValidity())return;msg("");act($("su"),async()=>{const {data,error}=await sb.auth.signUp({...cred(),options:{data:{store_id:$("st").value}}});if(error)return msg("Could not create the account: "+error.message);if(!data.session)return msg("Account created. Confirm it from the email we sent, then sign in.");await fromSession()})};
- $("fp").onclick=()=>{const em=$("em").value.trim();if(!em)return msg("Enter your email above first.");act($("fp"),async()=>{const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split("#")[0]});msg(error?"Could not send the email: "+error.message:"If that email has an account, a reset link is on its way.")})};
- $("gu").onclick=()=>act($("gu"),async()=>{await sb.auth.signOut();await enter({id:"v",name:"Visitor",role:"visitor",unit:"-"})})}
-function render(){const R=me.role,I={tix:"🎫",find:"🔎",park:"🅿️",lost:"🧳"},S=[...(R==="visitor"?[]:[["tix",R==="manager"?"Tickets":"My tickets"]]),["find","Store finder"],["park","Parking"],["lost","Lost & found"]];
- if(!S.some(x=>x[0]===sec))sec=S[0][0];
- nav.innerHTML=S.map(x=>`<button class="${x[0]===sec?"on":""}" data-s="${x[0]}" ${x[0]===sec?'aria-current="page"':""}><span aria-hidden="true">${I[x[0]]}</span>${x[1]}</button>`).join("");
+ await enter({id:m?session.user.id:p.store_id,name:m?t("fm"):(s?s.name+" ("+s.id+")":t("staff")),role:p.role,unit:p.store_id||"Mall Office"});return true}
+async function init(){applyLang(true);try{if(!(await fromSession()))login()}catch(e){login()}}
+function applyLang(skip){document.documentElement.lang=L;$("sub").textContent=t("sub");$("out").textContent=t("out");$("out").onclick=bye;$("hl").textContent=t("signin");$("hsu").textContent=t("signup");
+ document.querySelectorAll(".lg button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));botL();if(!skip)me?render():login()}
+document.querySelectorAll(".lg button").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("aeon.lang",L)}catch(e){}applyLang()});
+function heroHtml(){return `<section class="hero"><svg class="hs" viewBox="0 0 600 360" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient></defs><g fill="url(#gg)"><rect x="30" y="150" width="60" height="210"/><rect x="100" y="80" width="50" height="280"/><rect x="160" y="190" width="70" height="170"/><path d="M260 360V170l300-50v240z"/></g><rect x="340" y="110" width="120" height="150" rx="4" fill="#fff" fill-opacity=".2"/></svg><div class="hin"><span class="pill2">📍 ${t("hloc")}</span><h1>${t("h_t")}</h1><p>${t("h_s")}</p><div class="hb"><button id="h1">${t("h_c1")}</button><button id="h2" class="ghost">${t("h_c2")}</button></div></div></section>`}
+function login(){$("shell").className="nolog";nav.innerHTML="";$("ttl").textContent="AEON FixIt";$("who").textContent="";$("out").hidden=true;$("hl").hidden=$("hsu").hidden=false;
+ app.innerHTML=`${heroHtml()}<div class="card" id="lc" style="max-width:440px"><h2>${t("welcome")}</h2><p class="meta">${t("login_n")}</p>
+ <label for="em">${t("email")}</label><input id="em" type="email" autocomplete="username"><label for="pw">${t("pw")}</label><input id="pw" type="password" autocomplete="current-password">
+ <p class="err" id="e" role="alert"></p><button id="go">${t("signin")}</button> <button id="gu" class="ghost">${t("vis")}</button>
+ <h2 style="margin-top:22px">${t("newacc")}</h2><p class="meta">${t("newn")}</p><label for="st">${t("ystore")}</label><select id="st">${FL.map(f=>`<optgroup label="${t("fl_"+f)}">${STORES.filter(s=>s.fl===f).map(s=>`<option value="${s.id}">${esc(s.name)} (${s.id})</option>`).join("")}</optgroup>`).join("")}</select>
+ <p><button id="su" class="ghost">${t("create")}</button></p></div>`;
+ const msg=x=>{$("e").textContent=x},cred=()=>({email:$("em").value.trim(),password:$("pw").value});
+ $("go").onclick=async()=>{const {error}=await sb.auth.signInWithPassword(cred());if(error)return msg(t("sfail")+error.message);if(!(await fromSession()))msg(t("noprof"))};
+ $("su").onclick=async()=>{const {data,error}=await sb.auth.signUp({...cred(),options:{data:{store_id:$("st").value}}});if(error)return msg(t("cfail")+error.message);if(!data.session)return msg(t("confirm"));await fromSession()};
+ $("gu").onclick=async()=>{await sb.auth.signOut();enter({id:"v",name:L==="id"?"Pengunjung":"Visitor",role:"visitor",unit:"-"})}
+ const sc=f=>{$("lc").scrollIntoView({behavior:"smooth"});setTimeout(()=>$(f).focus({preventScroll:true}),450)};$("h1").onclick=()=>$("gu").click();$("h2").onclick=()=>sc("em");$("hl").onclick=()=>sc("em");$("hsu").onclick=()=>sc("st")}
+function render(){const R=me.role,S=["home",...(R==="visitor"?[]:["tix"]),"map","find","park","lost"];if(!S.includes(sec))sec="home";
+ const lab=k=>k==="tix"?t(R==="manager"?"tix_m":"tix_t"):t(k);$("shell").className="";
+ nav.innerHTML=S.map(k=>`<button class="${k===sec?"on":""}" data-s="${k}"><span aria-hidden="true">${IC[k]}</span>${lab(k)}</button>`).join("");
  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{sec=b.dataset.s;render();scrollTo(0,0)});
- $("who").textContent=me.name;$("out").hidden=$("rf").hidden=false;$("out").onclick=bye;$("rf").onclick=()=>act($("rf"),async()=>{await reload();toast("Updated")});
- ({tix,find,park,lost})[sec]()}
-setInterval(()=>{if(me&&db&&!document.hidden&&((sec==="tix"&&tab==="list")||sec==="park")){const a=document.activeElement;if(!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))reload().catch(()=>{})}},30000);
-function find(){const r=STORES.filter(s=>(ff==="All"||s.fl===ff)&&(!fq2||(s.name+s.cat).toLowerCase().includes(fq2.toLowerCase())));
- app.innerHTML=`<div class="card"><h2>Find a store</h2><p class="meta">${STORES.length} tenants from the 2015 opening directory, so some may have changed. Unit codes are placeholders, not official numbers.</p><div class="row"><div><label for="fa">Search</label><input id="fa" type="search" value="${esc(fq2)}" placeholder="Name or category"></div><div><label for="fb">Floor</label><select id="fb"><option value="All">All floors</option>${FL.map(f=>`<option value="${f[0]}" ${f[0]===ff?"selected":""}>${f[1]}</option>`).join("")}</select></div></div><p class="meta" aria-live="polite">${r.length} shown</p></div><div class="card tkgrid">${r.map(s=>`<div class="tk"><h3>${esc(s.name)}</h3><div class="meta">${FL.find(f=>f[0]===s.fl)[1]} · ${s.cat} · Unit ${s.id}</div></div>`).join("")||'<p class="empty">No store matches. Try a shorter name or choose All floors.</p>'}</div>`;
- $("fb").onchange=e=>{ff=e.target.value;find()};
- $("fa").oninput=e=>{fq2=e.target.value;const p=e.target.selectionStart;find();const n=$("fa");n.focus();n.setSelectionRange(p,p)}}
-function park(){const m=me.role==="manager";
- app.innerHTML=`<div class="card"><h2>Parking availability</h2><p class="meta">Capacities are approximate, from the 2015 opening release. The manager records vehicles in and out by hand.</p>${ZONES.map(z=>{const u=db.park[z.k]||0,p=Math.round(u/z.cap*100),c=p>=95?"var(--er)":p>=80?"var(--wn)":"var(--ok)";return `<div class="tk"><h3>${z.n}</h3><div class="meta">${z.cap-u} free of ${z.cap} · ${p}% full</div><div class="bar" role="img" aria-label="${p}% full"><i style="width:${p}%;background:${c}"></i></div>${m?`<button class="ghost" data-z="${z.k}" data-d="-1" ${u<=0?"disabled":""}>Vehicle out</button> <button data-z="${z.k}" data-d="1" ${u>=z.cap?"disabled":""}>Vehicle in</button>`:""}</div>`}).join("")}</div>`;
- app.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>m&&act(b,async()=>{ok(await sb.rpc("adjust_parking",{zone_key:b.dataset.z,delta:+b.dataset.d}));await pull();park()}))}
-function lost(){const m=me.role==="manager",ST=["Searching","At Information Counter","Returned"];
- app.innerHTML=`<div class="card"><h2>Lost &amp; found</h2><div class="row"><div><label for="lk">I want to report</label><select id="lk"><option value="Lost">Something I lost</option><option value="Found">Something I found</option></select></div><div><label for="li">Item</label><input id="li" maxlength="80"></div><div><label for="lw">Where, and on which floor?</label><input id="lw" maxlength="80"></div></div><p class="err" id="le" role="alert"></p><button id="ls">Submit report</button><p class="meta">Found items should be handed to the Information Counter.</p></div><div class="card tkgrid">${db.lost.length?db.lost.slice().reverse().map(x=>`<div class="tk"><h3>${esc(x.item)}</h3><div class="meta">${x.kind} · ${esc(x.where)} · ${esc(x.date)}</div><span class="pill ${x.status==="Returned"?"Resolved":"Open"}">${esc(x.status)}</span>${m?`<select aria-label="Status" data-l="${x.id}">${ST.map(s=>`<option ${s===x.status?"selected":""}>${s}</option>`).join("")}</select>`:""}</div>`).join(""):'<p class="empty">No reports yet.</p>'}</div>`;
- $("ls").onclick=()=>{const i=$("li").value.trim(),w=$("lw").value.trim(),k=$("lk").value;
-  if(i.length<3||w.length<3){$("le").textContent="Enter the item and where it was lost or found, at least 3 characters each.";return}
-  act($("ls"),async()=>{ok(await sb.from("lost_items").insert({kind:k,item:i,location:w,status:k==="Found"?"At Information Counter":"Searching"}));await pull();lost();toast("Report submitted")})};
- app.querySelectorAll("select[data-l]").forEach(s=>s.onchange=()=>m&&act(s,async()=>{ok(await sb.from("lost_items").update({status:s.value}).eq("id",s.dataset.l));await pull();lost()}))}
-function vis(){const rk={Urgent:3,High:2,Normal:1,Low:0};return db.tickets.filter(t=>me.role==="manager"||t.uid===me.id).filter(t=>filt.status==="All"||t.status===filt.status).filter(t=>filt.pri==="All"||t.pri===filt.pri).filter(t=>!filt.q||(t.title+t.unit+t.cat).toLowerCase().includes(filt.q.toLowerCase())).sort((a,b)=>(a.status==="Resolved")-(b.status==="Resolved")||rk[b.pri]-rk[a.pri]||b.id-a.id)}
-function tix(){const m=me.role==="manager",all=db.tickets.filter(t=>m||t.uid===me.id),cnt=s=>all.filter(t=>t.status===s).length;
- let h=`<div class="stats"><div class="stat"><b>${all.length}</b><small>Total tickets</small></div>${STAT.map(s=>`<div class="stat"><b>${cnt(s)}</b><small>${s}</small></div>`).join("")}</div>
- <div class="tabs"><button class="${tab==="list"?"on":"ghost"}" data-t="list">${m?"All tickets":"My tickets"}</button>${m?`<button class="ghost" id="csv">Export CSV</button>`:`<button class="${tab==="new"?"on":"ghost"}" data-t="new">Report an issue</button>`}</div>`;
- if(tab==="new"&&!m)h+=`<div class="card"><h2>Report an issue</h2><label for="ti">Short title</label><input id="ti" maxlength="80"><div class="row"><div><label for="ca">Category</label><select id="ca">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></div><div><label for="pr">Priority</label><select id="pr">${PRI.map(c=>`<option ${c==="Normal"?"selected":""}>${c}</option>`).join("")}</select></div></div><label for="de">What is happening?</label><textarea id="de" rows="4" maxlength="500"></textarea><p class="err" id="fe" role="alert"></p><button id="sub">Submit ticket</button> <button class="ghost" data-t="list">Cancel</button></div>`;
- else{const ts=vis();h+=`<div class="card"><div class="row"><div><label for="fs">Status</label><select id="fs">${["All",...STAT].map(s=>`<option ${s===filt.status?"selected":""}>${s}</option>`).join("")}</select></div><div><label for="fp">Priority</label><select id="fp">${["All",...PRI].map(s=>`<option ${s===filt.pri?"selected":""}>${s}</option>`).join("")}</select></div><div><label for="fq">Search</label><input id="fq" type="search" value="${esc(filt.q)}" placeholder="Title, unit or category"></div></div></div><div class="card tkgrid">`;
-  if(!ts.length)h+=`<p class="empty">No tickets match. ${m?"Adjust the filter.":"Use “Report an issue” to create one."}</p>`;
-  h+=ts.map(t=>`<div class="tk"><h3>#${t.id} ${esc(t.title)}</h3><div class="meta">${esc(t.unit)} · ${esc(t.cat)}</div><div style="margin:6px 0"><span class="pill ${t.status.replace(" ","-")}">${t.status}</span><span class="pill ${t.pri}">${t.pri}</span><span class="meta">${esc(t.team)}</span></div><div>${esc(t.desc)}</div>
-  ${m?`<div class="row" style="margin-top:8px"><div><label>Status</label><select data-id="${t.id}" data-f="status">${STAT.map(s=>`<option ${s===t.status?"selected":""}>${s}</option>`).join("")}</select></div><div><label>Assign to</label><select data-id="${t.id}" data-f="team">${TEAMS.map(s=>`<option ${s===t.team?"selected":""}>${s}</option>`).join("")}</select></div><div style="align-self:end;flex:0 0 auto"><button class="ghost" data-del="${t.id}">Delete</button></div></div>`:""}<ul class="log">${t.log.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>`).join("")+"</div>"}
+ $("ttl").textContent=lab(sec);$("who").textContent=me.name;$("out").hidden=false;$("hl").hidden=$("hsu").hidden=true;({home,tix,map:mapv,find,park,lost})[sec]()}
+function home(){const R=me.role,all=db.tickets.filter(x=>R==="manager"||x.uid===me.id),go=["tix","map","find","park","lost"].filter(k=>R!=="visitor"||k!=="tix");
+ app.innerHTML=`<section class="hero mini"><span class="pill2">📍 ${t("hloc")}</span><h2>${t("hi")}, ${esc(me.name)}</h2><p>${t("hs")}</p></section>`+(R==="visitor"?"":`<div class="stats">${[["total",all.length],["s_Open",0],["s_In progress",0],["s_Resolved",0]].map((x,i)=>`<div class="stat"><b>${i?all.filter(y=>y.status===STAT[i-1]).length:x[1]}</b><small>${t(x[0])}</small></div>`).join("")}</div>`)+
+ `<div class="tiles">${go.map(k=>`<button class="tile" data-g="${k}"><span aria-hidden="true">${IC[k]}</span><b>${k==="tix"?t(R==="manager"?"tix_m":"tix_t"):t(k)}</b><small>${t("d_"+k)}</small></button>`).join("")}</div>`;
+ app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{sec=b.dataset.g;render();scrollTo(0,0)})}
+function vis(){return db.tickets.filter(x=>me.role==="manager"||x.uid===me.id).filter(x=>filt.status==="All"||x.status===filt.status).filter(x=>!filt.q||(x.title+x.unit+x.cat).toLowerCase().includes(filt.q.toLowerCase())).sort((a,b)=>b.id-a.id)}
+function tix(){const m=me.role==="manager",all=db.tickets.filter(x=>m||x.uid===me.id),cnt=s=>all.filter(x=>x.status===s).length;
+ let h=`<div class="stats"><div class="stat"><b>${all.length}</b><small>${t("total")}</small></div>${STAT.map(s=>`<div class="stat"><b>${cnt(s)}</b><small>${tr("s_",s)}</small></div>`).join("")}</div>
+ <div class="tabs"><button class="${tab==="list"?"on":"ghost"}" data-t="list">${t(m?"all_t":"tix_t")}</button>${m?`<button class="ghost" id="csv">${t("csv")}</button>`:`<button class="${tab==="new"?"on":"ghost"}" data-t="new">${t("rep")}</button>`}</div>`;
+ if(tab==="new"&&!m){h+=`<div class="card"><h2>${t("rep")}</h2><label for="ti">${t("ttl")}</label><input id="ti" maxlength="80"><div class="row"><div><label for="ca">${t("cat")}</label><select id="ca">${CATS.map(c=>`<option value="${c}">${tr("c_",c)}</option>`).join("")}</select></div><div><label for="pr">${t("pri")}</label><select id="pr">${PRI.map(c=>`<option value="${c}" ${c==="Normal"?"selected":""}>${tr("p_",c)}</option>`).join("")}</select></div></div><label for="de">${t("desc")}</label><textarea id="de" rows="4" maxlength="500"></textarea><p class="err" id="fe" role="alert"></p><button id="sub">${t("subt")}</button></div>`}
+ else{const ts=vis();h+=`<div class="card"><div class="row"><div><label for="fs">${t("status")}</label><select id="fs">${["All",...STAT].map(s=>`<option value="${s}" ${s===filt.status?"selected":""}>${s==="All"?t("all"):tr("s_",s)}</option>`).join("")}</select></div><div><label for="fq">${t("search")}</label><input id="fq" value="${esc(filt.q)}" placeholder="${t("ph_t")}"></div></div></div><div class="card tkgrid">`;
+  if(!ts.length)h+=`<p class="empty">${t("none")} ${m?t("none3"):t("none2")}</p>`;
+  h+=ts.map(x=>`<div class="tk"><h3>#${x.id} ${esc(x.title)}</h3><div class="meta">${esc(x.unit)} · ${tr("c_",x.cat)}</div><div style="margin:6px 0"><span class="pill ${x.status.replace(" ","-")}">${tr("s_",x.status)}</span><span class="pill ${x.pri}">${tr("p_",x.pri)}</span><span class="meta">${tr("tm_",x.team)}</span></div><div>${esc(x.desc)}</div>
+  ${m?`<div class="row" style="margin-top:8px"><div><label>${t("status")}</label><select data-id="${x.id}" data-f="status">${STAT.map(s=>`<option value="${s}" ${s===x.status?"selected":""}>${tr("s_",s)}</option>`).join("")}</select></div><div><label>${t("assign")}</label><select data-id="${x.id}" data-f="team">${TEAMS.map(s=>`<option value="${s}" ${s===x.team?"selected":""}>${tr("tm_",s)}</option>`).join("")}</select></div><div style="align-self:end;flex:0 0 auto"><button class="ghost" data-del="${x.id}">${t("del")}</button></div></div>`:""}<ul class="log">${x.log.map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>`).join("")+"</div>"}
  app.innerHTML=h;app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;tix()});
  const c=$("csv");if(c)c.onclick=exportCsv;
- if($("sub"))$("sub").onclick=()=>{const t=$("ti").value.trim(),d=$("de").value.trim();if(t.length<5||d.length<10){$("fe").textContent="Enter a title of at least 5 characters and a description of at least 10 characters.";return}
-  act($("sub"),async()=>{ok(await sb.from("tickets").insert({store_id:me.unit,category:$("ca").value,priority:$("pr").value,title:t,description:d}));await pull();tab="list";tix();toast("Ticket submitted")})};
- if(!$("fs"))return;$("fs").onchange=e=>{filt.status=e.target.value;tix()};$("fp").onchange=e=>{filt.pri=e.target.value;tix()};
- $("fq").oninput=e=>{filt.q=e.target.value;const p=e.target.selectionStart;tix();const n=$("fq");n.focus();n.setSelectionRange(p,p)};
- app.querySelectorAll("select[data-id]").forEach(s=>s.onchange=()=>m&&act(s,async()=>{ok(await sb.from("tickets").update(s.dataset.f==="status"?{status:s.value}:{assigned_team:s.value}).eq("id",s.dataset.id));await pull();tix();toast("Ticket updated")}));
- app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(m&&confirm("Delete ticket #"+b.dataset.del+"? This cannot be undone."))act(b,async()=>{ok(await sb.from("tickets").delete().eq("id",b.dataset.del));await pull();tix();toast("Ticket deleted")})})}
+ if($("sub"))$("sub").onclick=()=>{const a=$("ti").value.trim(),d=$("de").value.trim();if(a.length<5||d.length<10){$("fe").textContent=t("verr");return}
+  sb.from("tickets").insert({store_id:me.unit,category:$("ca").value,priority:$("pr").value,title:a,description:d}).then(async r=>{if(r.error)return fail(r.error);await pull();tab="list";tix()})}
+ const fs=$("fs"),fq=$("fq");if(!fs)return;fs.onchange=()=>{filt.status=fs.value;tix()};
+ fq.oninput=()=>{filt.q=fq.value;const p=fq.selectionStart;tix();const n=$("fq");n.focus();n.setSelectionRange(p,p)};
+ app.querySelectorAll("select[data-id]").forEach(s=>s.onchange=()=>{const x=db.tickets.find(y=>y.id==s.dataset.id);if(!m||!x)return;
+  sb.from("tickets").update(s.dataset.f==="status"?{status:s.value}:{assigned_team:s.value}).eq("id",x.id).then(async r=>{if(r.error)return fail(r.error);await pull();tix()})});
+ app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(m&&confirm(t("delc").replace("{n}",b.dataset.del)))sb.from("tickets").delete().eq("id",b.dataset.del).then(async r=>{if(r.error)return fail(r.error);await pull();tix()})})}
 function exportCsv(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
- const rows=[["ID","Unit","Category","Priority","Status","Team","Title","Description"],...db.tickets.map(t=>[t.id,t.unit,t.cat,t.pri,t.status,t.team,t.title,t.desc])];
+ const rows=[["ID","Unit","Category","Priority","Status","Team","Title","Description"],...db.tickets.map(x=>[x.id,x.unit,x.cat,x.pri,x.status,x.team,x.title,x.desc])];
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download="aeon-fixit-tickets.csv";a.click()}
+function find(){const r=STORES.filter(s=>(ff==="All"||s.fl===ff)&&(!fq2||(s.name+tr("ct_",s.k)).toLowerCase().includes(fq2.toLowerCase())));
+ app.innerHTML=`<div class="card"><h2>${t("find")}</h2><p class="meta">${t("find_n").replace("{n}",STORES.length)}</p><div class="row"><div><label for="fa">${t("search")}</label><input id="fa" value="${esc(fq2)}" placeholder="${t("nm")}"></div><div><label for="fb">${t("floor")}</label><select id="fb"><option value="All">${t("allf")}</option>${FL.map(f=>`<option value="${f}" ${f===ff?"selected":""}>${t("fl_"+f)}</option>`).join("")}</select></div></div></div><div class="card tkgrid">${r.map(s=>`<div class="tk"><h3>${esc(s.name)}</h3><div class="meta">${t("fl_"+s.fl)} · ${tr("ct_",s.k)} · ${t("unit")} ${s.id}</div><button class="ghost" data-m="${s.id}">${t("onmap")}</button></div>`).join("")||`<p class="empty">${t("nost")}</p>`}</div>`;
+ $("fb").onchange=e=>{ff=e.target.value;find()};
+ $("fa").oninput=e=>{fq2=e.target.value;const p=e.target.selectionStart;find();const n=$("fa");n.focus();n.setSelectionRange(p,p)};
+ app.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{msel=b.dataset.m;sec="map";render();scrollTo(0,0)})}
+function plan(fl){const W=800,H=520,D=80,P=20,ls=STORES.filter(s=>s.fl===fl),SD=[[760,P,P],[760,P,H-P-D],[320,P,P+D],[320,W-P-D,P+D]];let i=0,o="";
+ SD.forEach((sd,k)=>{const n=k==3?ls.length-i:Math.round(ls.length*sd[0]/2160),c=ls.slice(i,i+n);i+=n;if(!c.length)return;
+  const hz=k<2,rows=Math.ceil(c.length/Math.max(1,Math.floor(sd[0]/(hz?38:34)))),per=Math.ceil(c.length/rows),cw=sd[0]/per,ch=D/rows;
+  c.forEach((s,j)=>{const r=Math.floor(j/per),q=j%per,x=hz?sd[1]+q*cw:sd[1]+r*ch,y=hz?sd[2]+r*ch:sd[2]+q*cw,w=hz?cw:ch,h=hz?ch:cw;
+   o+=`<rect class="cell k${s.k}" data-s="${s.id}" x="${x+1}" y="${y+1}" width="${w-2}" height="${h-2}" rx="3" tabindex="0" role="button" aria-label="${esc(s.name)}"><title>${esc(s.name)}</title></rect>`})});
+ const ic=(x,y,e,l)=>`<text class="mi" x="${x}" y="${y}" aria-hidden="true">${e}</text><text class="mt" x="${x}" y="${y+22}">${l}</text>`;
+ return `<svg viewBox="0 0 800 520" role="img" aria-label="${t("map")} ${t("fl_"+fl)}"><rect x="130" y="130" width="540" height="260" rx="18" class="atr"/><text class="mt" x="400" y="190" style="font-size:20px">${t("atrium")}</text>${ic(400,235,"🛗",t("esc"))}${ic(210,170,"🚻",t("wc"))}${fl==="G"?ic(590,170,"ℹ️",t("info"))+`<text class="mt" x="400" y="14">▼ ${t("entr")}</text>`:""}${o}</svg>`}
+function iso(){const P=(p,ox,oy,dz)=>p.map(([x,y])=>`${Math.round(ox+(x-y)*.8)},${Math.round(oy+(x+y)*.35+(dz||0))}`).join(" "),
+ SH=[[0,0],[170,0],[170,30],[300,30],[300,80],[130,80],[130,55],[0,55]],ZA=[[0,0],[70,0],[70,55],[0,55]],ZB=[[210,30],[300,30],[300,80],[210,80]],ZC=[[70,0],[170,0],[170,30],[210,30],[210,80],[130,80],[130,55],[70,55]],MZ=[[0,0],[110,0],[110,50],[0,50]],
+ CO={"3F":[["Cinema XXI Premiere",1],["Ramen Village",0],["Yamada Best",0]],"2F":[["Max",1],["Gramedia",1]],"1F":[["Sephora",1],["H&M",1],["UNIQLO",1],["AEON",0]],G:[["Bishoku Culture",1],["Foot Locker",1],["AEON",0]]},ox=300;let o="";
+ ["3MF","3F","2F","1F","G"].forEach((f,i)=>{const oy=70+i*140,m=f==="3MF",sh=m?MZ:SH,cen=z=>{const n=z.length,sx=z.reduce((a,p)=>a+p[0],0)/n,sy=z.reduce((a,p)=>a+p[1],0)/n;return[Math.round(ox+(sx-sy)*.8),Math.round(oy+(sx+sy)*.35)]};
+  o+=`<g class="fl${f===mf?" on":""}"${m?"":` data-fl="${f}" tabindex="0" role="button" aria-label="${t("fl_"+f)}"`}><polygon class="ex" points="${P(sh,ox,oy,14)}"/>${m?`<polygon class="zM" points="${P(MZ,ox,oy)}"/>`:`<polygon class="zC" points="${P(ZC,ox,oy)}"/><polygon class="zA" points="${P(ZA,ox,oy)}"/><polygon class="zA" points="${P(ZB,ox,oy)}"/>`}<polygon class="out" points="${P(sh,ox,oy)}"/></g><rect class="bd" x="590" y="${oy-18}" width="56" height="34" rx="6"/><text class="bt" x="618" y="${oy+5}">${f==="G"?"GF":f}</text>`;
+  let l=0,r=0;(CO[f]||[]).forEach(b=>{const L=b[1],p=cen(L?ZA:ZB),y=L?oy+30+l++*22:oy+40+r++*22;o+=L?`<polyline class="cl" points="160,${y-4} ${p[0]},${p[1]}"/><text class="ct" x="10" y="${y}">${esc(b[0])}</text>`:`<polyline class="cl" points="720,${y-4} ${p[0]},${p[1]}"/><text class="ct" x="725" y="${y}">${esc(b[0])}</text>`})});
+ return `<svg viewBox="0 0 900 770" role="img" aria-label="${t("map")}">${o}</svg>`}
+function mapv(){const sel=STORES.find(s=>s.id===msel);if(sel)mf=sel.fl;
+ app.innerHTML=`<div class="card"><h2>${t("map")}</h2><p class="meta">${t("map_n")} ${t("iso_n")}</p><div class="tabs">${FL.map(f=>`<button class="${f===mf?"on":"ghost"}" data-f="${f}">${t("fl_"+f)}</button>`).join("")}</div><label for="mq">${t("search")}</label><input id="mq" value="${esc(mq)}" placeholder="${t("nm")}"><div class="tabs" id="mr" style="margin:8px 0 0"></div><div id="iso">${iso()}</div><div id="mw">${plan(mf)}</div>
+ <div class="leg">${["F","S","V"].map(k=>`<span><i style="background:var(--c${k})"></i>${tr("ct_",k)}</span>`).join("")}</div><p id="mi" aria-live="polite" style="margin:10px 0 0">${sel?`<b>${esc(sel.name)}</b><br><span class="meta">${t("fl_"+sel.fl)} · ${tr("ct_",sel.k)} · ${t("unit")} ${sel.id}</span>`:`<span class="meta">${t("tap")}</span>`}</p></div>`;
+ app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{mf=b.dataset.f;msel=null;mapv()});
+ const pick=id=>{msel=id;mapv()};
+ app.querySelectorAll(".fl[data-fl]").forEach(g=>{const go=()=>{mf=g.dataset.fl;msel=null;mapv()};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+ app.querySelectorAll(".cell").forEach(c=>{if(c.dataset.s===msel)c.classList.add("sel");c.onclick=()=>pick(c.dataset.s);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(c.dataset.s)}}});
+ const hl=()=>{const q=mq.trim().toLowerCase();app.querySelectorAll(".cell").forEach(c=>{const h=q&&c.getAttribute("aria-label").toLowerCase().includes(q);c.classList.toggle("hit",!!h);c.classList.toggle("dim",!!q&&!h)});
+  $("mr").innerHTML=q?STORES.filter(s=>s.name.toLowerCase().includes(q)).slice(0,6).map(s=>`<button class="ghost" data-j="${s.id}">${esc(s.name)} · ${s.fl}</button>`).join(""):"";
+  $("mr").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>pick(b.dataset.j))};
+ $("mq").oninput=e=>{mq=e.target.value;hl()};hl()}
+function park(){const m=me.role==="manager";
+ app.innerHTML=`<div class="card"><h2>${t("park")}</h2><p class="meta">${t("park_n")}</p>${ZONES.map(z=>{const u=db.park[z.k]||0,p=Math.round(u/z.cap*100),c=p>=95?"var(--er)":p>=80?"var(--wn)":"var(--ok)";return `<div class="tk"><h3>${t("z_"+z.k)}</h3><div class="meta">${z.cap-u} ${t("free")} ${z.cap} · ${p}% ${t("full")}</div><div style="height:10px;background:var(--ln);border-radius:5px;margin:6px 0"><div style="height:10px;width:${p}%;background:${c};border-radius:5px"></div></div>${m?`<button class="ghost" data-z="${z.k}" data-d="-1">${t("vout")}</button> <button data-z="${z.k}" data-d="1">${t("vin")}</button>`:""}</div>`}).join("")}</div>`;
+ app.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{if(m)sb.rpc("adjust_parking",{zone_key:b.dataset.z,delta:+b.dataset.d}).then(async r=>{if(r.error)return fail(r.error);await pull();park()})})}
+function lost(){const m=me.role==="manager",ST=["Searching","At Information Counter","Returned"];
+ app.innerHTML=`<div class="card"><h2>${t("lost")}</h2><div class="row"><div><label for="lk">${t("l_rep")}</label><select id="lk"><option value="Lost">${t("k_Lost")}</option><option value="Found">${t("k_Found")}</option></select></div><div><label for="li">${t("item")}</label><input id="li" maxlength="80"></div><div><label for="lw">${t("where")}</label><input id="lw" maxlength="80"></div></div><p class="err" id="le" role="alert"></p><button id="ls">${t("lsub")}</button><p class="meta">${t("lnote")}</p></div><div class="card tkgrid">${db.lost.length?db.lost.slice().reverse().map(x=>`<div class="tk"><h3>${esc(x.item)}</h3><div class="meta">${x.kind==="Lost"?(L==="id"?"Hilang":"Lost"):(L==="id"?"Ditemukan":"Found")} · ${esc(x.where)} · ${esc(x.date)}</div><span class="pill ${x.status==="Returned"?"Resolved":"Open"}">${tr("ls_",x.status)}</span>${m?`<select data-l="${x.id}">${ST.map(s=>`<option value="${s}" ${s===x.status?"selected":""}>${tr("ls_",s)}</option>`).join("")}</select>`:""}</div>`).join(""):`<p class="empty">${t("norep")}</p>`}</div>`;
+ $("ls").onclick=()=>{const i=$("li").value.trim(),w=$("lw").value.trim(),k=$("lk").value;if(i.length<3||w.length<3){$("le").textContent=t("lerr");return}
+  sb.from("lost_items").insert({kind:k,item:i,location:w,status:k==="Found"?"At Information Counter":"Searching"}).then(async r=>{if(r.error)return fail(r.error);await pull();lost()})};
+ app.querySelectorAll("select[data-l]").forEach(s=>s.onchange=()=>{const x=db.lost.find(y=>y.id==s.dataset.l);if(m&&x)sb.from("lost_items").update({status:s.value}).eq("id",x.id).then(async r=>{if(r.error)return fail(r.error);await pull();lost()})})}
 /* Chat assistant */
 const STOP="where what the are can you find store shop located how which floor there near any get does have and for with this that".split(" ");
-const KW=[[/coffee|cafe|caf\u00e9|kopi/,/coffee|cafe|caffe|java|liberica|luwak|koi/],[/ramen/,/ramen|men-oh|ebisoba/],[/cinema|movie|film|bioskop/,/cinema/],[/supermarket|grocer/,/aeon bsd city store/],[/toy|kids|mainan/,/toy|kids|snoopy|multi toys/],[/phone|electronic|gadget|laptop/,/erafone|samsung|best denki|gadget|iconnect|wellcomm|telesindo/],[/book/,/gramedia/],[/bank|atm/,/bni|cimb/],[/gym|fitness/,/celebrity/],[/pizza/,/piza|popolamama/]];
-const has=(t,n)=>{n=n.toLowerCase();const i=t.indexOf(n);if(i<0)return false;const a=t[i-1],b=t[i+n.length];return !(a&&/[a-z0-9]/.test(a))&&!(b&&/[a-z0-9]/.test(b))};
-const loc=s=>`${s.name}: ${FL.find(f=>f[0]===s.fl)[1].toLowerCase()}, unit ${s.id}`;
-function reply(q){const t=q.toLowerCase().trim(),W=t.split(/[^a-z0-9&']+/).filter(w=>w.length>3&&!STOP.includes(w)),exact=STORES.filter(s=>s.name.length>3&&has(t,s.name));
- if(exact.length)return exact.slice(0,5).map(loc).join("\n")+"\nUnit codes are placeholders, so use the Store finder tab for the full list.";
- if(/park|parkir|vehicle/.test(t)){if(!db||!db.park)return "Parking information is not available right now. Sign in or continue as a visitor first.";return "Free parking spaces right now:\n"+ZONES.map(z=>`\u2022 ${z.n}: ${z.cap-(db.park[z.k]||0)} of ${z.cap}`).join("\n")+"\nThe mall office updates these counts by hand."}
- if(/lost|found|missing|wallet|hilang|ditemukan|ketemu/.test(t)){const n=db&&db.lost?db.lost.filter(x=>x.status!=="Returned"):[],hit=n.filter(x=>W.some(w=>x.item.toLowerCase().includes(w)));
-  return (hit.length?"Possible matches:\n"+hit.slice(0,4).map(x=>`\u2022 ${x.kind}: ${x.item} (${x.where}, ${x.status})`).join("\n")+"\n\n":"")+"To report something lost or found, open the Lost & found tab. Found items should be handed to the Information Counter."}
- if(/ticket|maintenance|repair|broken|leak|problem|issue|lapor|rusak/.test(t)){if(!me||me.role==="visitor"||!db)return "Maintenance tickets are for store staff. If you see a problem in the mall, please tell the Information Counter.";
-  const o=db.tickets.filter(x=>(me.role==="manager"||x.uid===me.id)&&x.status!=="Resolved").length;
-  return me.role==="manager"?`There are ${o} unresolved tickets. Open the Tickets tab to change a status or assign a crew.`:`To report a problem, open My tickets, then Report an issue. Your store has ${o} unresolved ticket(s).`}
- for(const [k,n] of KW)if(k.test(t)){const r=STORES.filter(s=>n.test(s.name.toLowerCase()));if(r.length)return r.slice(0,6).map(loc).join("\n")+(r.length>6?`\n\u2026and ${r.length-6} more in the Store finder.`:"")}
- if(/eat|food|restaurant|hungry|makan/.test(t))return "Food & beverage tenants by floor:\n"+FL.map(f=>`\u2022 ${f[1]}: ${STORES.filter(s=>s.fl===f[0]&&s.cat==="Food & beverage").length}`).join("\n")+"\nTell me a cuisine or a name, or use the Store finder.";
- if(/hour|open|close|buka|tutup/.test(t))return "I don’t have opening hours. Please check AEON Mall’s official website or ask at the Information Counter.";
- const f=W.length?STORES.filter(s=>W.some(w=>s.name.toLowerCase().includes(w))).slice(0,5):[];if(f.length)return "Closest matches:\n"+f.map(loc).join("\n");
- if(/^(hi|hello|hey|halo|hai)\b/.test(t))return "Hello! Ask me about a store, parking, lost items or reporting a problem.";if(/thank|terima/.test(t))return "You’re welcome!";
- return "Sorry, I didn’t catch that. I can help with finding a store, parking, lost & found, and maintenance tickets."}
+const KW=[[/coffee|cafe|caf\u00e9|kopi/,/coffee|cafe|caffe|java|liberica|luwak|koi/],[/ramen/,/ramen|men-oh|ebisoba/],[/cinema|movie|film|bioskop/,/cinema/],[/supermarket|grocer/,/aeon bsd city store/],[/toy|kids|mainan/,/toy|kids|snoopy|multi toys/],[/phone|electronic|gadget|laptop/,/erafone|samsung|best denki|gadget|iconnect|wellcomm|telesindo/],[/book|buku/,/gramedia/],[/bank|atm/,/bni|cimb/],[/gym|fitness/,/celebrity/],[/pizza/,/piza|popolamama/]];
+const has=(x,n)=>{n=n.toLowerCase();const i=x.indexOf(n);if(i<0)return false;const a=x[i-1],b=x[i+n.length];return !(a&&/[a-z0-9]/.test(a))&&!(b&&/[a-z0-9]/.test(b))};
+const loc=s=>`${s.name}: ${t("fl_"+s.fl).toLowerCase()}, ${t("unit")} ${s.id}`;
+function reply(q){const x=q.toLowerCase().trim(),W=x.split(/[^a-z0-9&']+/).filter(w=>w.length>3&&!STOP.includes(w)),ex=STORES.filter(s=>s.name.length>3&&has(x,s.name));
+ if(ex.length)return ex.slice(0,5).map(loc).join("\n")+"\n"+t("b_unit");
+ if(/park|parkir|vehicle|kendaraan/.test(x))return db?t("b_park")+"\n"+ZONES.map(z=>`\u2022 ${t("z_"+z.k)}: ${z.cap-(db.park[z.k]||0)} / ${z.cap}`).join("\n")+"\n"+t("b_pn"):t("b_na");
+ if(/lost|found|missing|wallet|hilang|ditemukan|ketemu/.test(x)){const n=db?db.lost.filter(y=>y.status!=="Returned"):[],hit=n.filter(y=>W.some(w=>y.item.toLowerCase().includes(w)));
+  return (hit.length?t("b_lm")+"\n"+hit.slice(0,4).map(y=>`\u2022 ${y.item} (${y.where})`).join("\n")+"\n\n":"")+t("b_lost")}
+ if(/ticket|tiket|maintenance|repair|broken|leak|problem|issue|lapor|rusak/.test(x)){if(!me||me.role==="visitor"||!db)return t("b_tv");
+  const n=db.tickets.filter(y=>(me.role==="manager"||y.uid===me.id)&&y.status!=="Resolved").length;return t(me.role==="manager"?"b_tm":"b_tt").replace("{n}",n)}
+ if(/\bmap\b|peta|denah/.test(x))return t("b_map");
+ for(const [k,n] of KW)if(k.test(x)){const r=STORES.filter(s=>n.test(s.name.toLowerCase()));if(r.length)return r.slice(0,6).map(loc).join("\n")+(r.length>6?"\n"+t("b_more").replace("{n}",r.length-6):"")}
+ if(/eat|food|restaurant|hungry|makan/.test(x))return t("b_food")+"\n"+FL.map(f=>`\u2022 ${t("fl_"+f)}: ${STORES.filter(s=>s.fl===f&&s.k==="F").length}`).join("\n")+"\n"+t("b_food2");
+ if(/hour|open|close|buka|tutup|jam/.test(x))return t("b_hrs");
+ const f=W.length?STORES.filter(s=>W.some(w=>s.name.toLowerCase().includes(w))).slice(0,5):[];if(f.length)return t("b_close")+"\n"+f.map(loc).join("\n");
+ if(/^(hi|hello|hey|halo|hai)\b/.test(x))return t("b_hi");if(/thank|terima/.test(x))return t("b_th");return t("b_sorry")}
 function mkBot(){const w=document.createElement("div");
- w.innerHTML=`<button id="botb" aria-label="Open chat assistant" aria-expanded="false">\u{1F4AC}</button><section id="botp" aria-label="Chat assistant"><div id="botm" role="log" aria-live="polite"></div><div id="botc"></div><form id="botf"><input id="boti" placeholder="Ask about stores, parking\u2026" aria-label="Your message" maxlength="200" autocomplete="off"><button type="submit">Send</button></form></section>`;document.body.appendChild(w);const m=$("botm");
- const say=(t,c)=>{const d=document.createElement("div");d.className="bm "+c;d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight},ask=q=>{say(q,"u");say(reply(q),"b")};
- $("botc").innerHTML=["Where is UNIQLO?","Is parking available?","I lost something","Where can I get coffee?"].map(c=>`<button type="button" class="ghost">${c}</button>`).join("");
+ w.innerHTML=`<button id="botb" aria-expanded="false">\u{1F4AC}</button><section id="botp" aria-label="Chat"><div id="botm" role="log" aria-live="polite"></div><div id="botc"></div><form id="botf"><input id="boti" maxlength="200" autocomplete="off"><button type="submit" id="bots"></button></form></section>`;document.body.appendChild(w);const m=$("botm");
+ const say=(x,c)=>{const d=document.createElement("div");d.className="bm "+c;d.textContent=x;m.appendChild(d);m.scrollTop=m.scrollHeight},ask=q=>{say(q,"u");say(reply(q),"b")};
  $("botc").onclick=e=>{if(e.target.tagName==="BUTTON")ask(e.target.textContent)};
  $("botf").onsubmit=e=>{e.preventDefault();const v=$("boti").value.trim();if(v){$("boti").value="";ask(v)}};
- $("botb").onclick=()=>{const o=$("botp").classList.toggle("open");$("botb").setAttribute("aria-expanded",o);if(o){if(!m.children.length)say("Hi! I’m the AEON FixIt assistant. I can help you find a store, check parking, handle lost items, or report a problem.","b");$("boti").focus()}}}
+ $("botb").onclick=()=>{const o=$("botp").classList.toggle("open");$("botb").setAttribute("aria-expanded",o);if(o){if(!m.children.length)say(t("b_intro"),"b");$("boti").focus()}}}
+function botL(){$("botc").innerHTML=["c1","c2","c3","c4"].map(k=>`<button type="button" class="ghost">${t(k)}</button>`).join("");$("boti").placeholder=t("b_ph");$("boti").setAttribute("aria-label",t("b_ph"));$("botb").setAttribute("aria-label",t("b_open"));$("bots").textContent=t("send")}
 mkBot();init();
 </script>
 </body>
